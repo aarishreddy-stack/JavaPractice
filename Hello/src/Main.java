@@ -1,7 +1,7 @@
 import java.util.Arrays;
 
 public class Main {
-    public static void main(String args[]) {
+    public static void main(String[] args) {
         int[] original = {4, 3, 6, 2};
         System.out.println("Original array: " + Arrays.toString(original));
 
@@ -22,16 +22,17 @@ public class Main {
     }
 
     private static void selectionSort(int[] arr) {
-        int length = arr.length;
-        for (int i = 0; i < length - 1; i++) {
-            int min = i;
-            for (int j = i + 1; j < length; j++) {
-                if (arr[j] < arr[min]) {
-                    min = j;
+        int n = arr.length;
+        for (int i = 0; i < n - 1; i++) {
+            int minIdx = i;
+            for (int j = i + 1; j < n; j++) {
+                if (arr[j] < arr[minIdx]) {
+                    minIdx = j;
                 }
             }
-            int temp = arr[min];
-            arr[min] = arr[i];
+            // Swap
+            int temp = arr[minIdx];
+            arr[minIdx] = arr[i];
             arr[i] = temp;
         }
     }
@@ -50,11 +51,13 @@ public class Main {
         for (int j = low; j < high; j++) {
             if (arr[j] < pivot) {
                 i++;
+                // Swap
                 int temp = arr[i];
                 arr[i] = arr[j];
                 arr[j] = temp;
             }
         }
+        // Swap pivot
         int temp = arr[i + 1];
         arr[i + 1] = arr[high];
         arr[high] = temp;
@@ -66,6 +69,7 @@ public class Main {
         for (int i = 0; i < n - 1; i++) {
             for (int j = 0; j < n - i - 1; j++) {
                 if (arr[j] > arr[j + 1]) {
+                    // Swap
                     int temp = arr[j];
                     arr[j] = arr[j + 1];
                     arr[j + 1] = temp;
